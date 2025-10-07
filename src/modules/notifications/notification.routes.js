@@ -1,12 +1,26 @@
-// const express = require('express');
-// const router = express.Router();
-// const notificationController = require('./notification.controller');
+const express = require('express');
+const router = express.Router();
+const NotificationController = require('./notification.controller');
+const notificationValidator = require('./notification.validator');
+const { authenticate, authorizeRoles } = require('../../../middlewares/auth.middleware');
 
-// router.get('/all/notification', notificationController.getAllnotification);
-// router.get('/notification/:id', notificationController.getnotificationById);
+// Get logged-in user's notifications
+router.get('/', authenticate, NotificationController.getUserNotifications);
 
-// router.post('/create/notification', notificationController.createNotification);
-// router.put('/update/notification/:id', notificationController.updateNotification);
-// router.delete('/delete/notification/:id', notificationController.deleteNotification);
+// Mark notification as read
+router.put('/:notificationId/read', authenticate, NotificationController.markNotificationAsRead);
 
-// module.exports = router;
+// Delete notification
+router.delete('/:notificationId', authenticate, NotificationController.deleteNotification);
+
+// Admin sends manual notifications
+router.post(
+  '/send',
+  authenticate,
+  authorizeRoles('admin'),
+  notificationValidator,
+  NotificationController.sendManualNotification
+);
+
+module.exports = router;
+

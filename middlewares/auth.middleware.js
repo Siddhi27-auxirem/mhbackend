@@ -12,4 +12,15 @@ const verifyToken = (req, res, next) => {
     });
 };
 
-module.exports = { verifyToken };
+const authenticate = verifyToken; // alias
+
+const authorizeRoles = (...roles) => {
+    return (req, res, next) => {
+        if (!req.user || !roles.includes(req.user.role)) {
+            return res.status(403).json({ error: 'Forbidden' });
+        }
+        next();
+    };
+};
+
+module.exports = { verifyToken, authenticate, authorizeRoles };

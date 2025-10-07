@@ -1,14 +1,3 @@
-// const express = require('express');
-// const router = express.Router();
-// const userController = require('./user.controller');
-
-// router.get('/users', userController.getAllUsers);
-// router.get('/user/:id',userController.getUserById);
-// router.post('/createUSer', userController.createUser);
-// router.put('/updateUser/:id', userController.updateUser);
-// router.delete('/user/:id', userController.deleteUser);
-
-
 const express = require('express');
 const router = express.Router();
 const UserController = require('./user.controller');

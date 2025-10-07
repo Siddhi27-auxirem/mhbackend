@@ -5,11 +5,22 @@ const ExamTrackController = {
     try {
       const tracks = await ExamTrackModel.getAll();
 
-      // Convert JSON subjects back to array
-      const formatted = tracks.map(t => ({
-        ...t,
-        subjects: JSON.parse(t.subjects || "[]")
-      }));
+      // Always normalize subjects to an array
+      const formatted = tracks.map(t => {
+        let parsedSubjects = [];
+
+        try {
+          const temp = JSON.parse(t.subjects);
+          parsedSubjects = Array.isArray(temp) ? temp : [temp];
+        } catch {
+          // if not JSON, wrap plain string in array
+          if (typeof t.subjects === "string" && t.subjects.trim() !== "") {
+            parsedSubjects = [t.subjects];
+          }
+        }
+
+        return { ...t, subjects: parsedSubjects };
+      });
 
       res.json(formatted);
     } catch (err) {

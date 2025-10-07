@@ -8,9 +8,15 @@ const ExamTrackModel = {
 
   create: async (track) => {
     const { slug, name, description, category, subjects, total_duration, exam_date } = track;
+
+    // If subjects is a string, store directly. If it's array/object, stringify.
+    const subjectsValue = typeof subjects === "string"
+      ? subjects
+      : JSON.stringify(subjects);
+
     const [result] = await db.execute(
       "INSERT INTO exam_tracks (slug, name, description, category, subjects, total_duration, exam_date) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      [slug, name, description, category, JSON.stringify(subjects), total_duration, exam_date]
+      [slug, name, description, category, subjectsValue, total_duration, exam_date]
     );
     return result;
   }
